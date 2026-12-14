@@ -1,0 +1,4 @@
+dlt[postgres]==1.33.0
+duckdb==2.0.1
+requests==2.34.2
+python-dotenv==1.2.4
