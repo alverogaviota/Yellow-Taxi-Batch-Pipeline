@@ -1,7 +1,11 @@
-FROM apache/airflow:3.4.0-python3.14
+FROM apache/airflow:slim-3.4.1-python3.14
 
-ENV PYTHONPATH="/opt/airflow:${PYTHONPATH}"
+USER airflow
 
-COPY requirements.txt /
+COPY --chown=airflow:root requirements.txt /requirements.txt
 
-RUN uv pip install --no-cache-dir "apache-airflow==${AIRFLOW_VERSION}" -r /requirements.txt
+RUN uv pip install --no-cache-dir "apache-airflow==${AIRFLOW_VERSION}" -r /requirements.txt 
+
+COPY --chown=airflow:root dags/ /opt/airflow/dags
+COPY --chown=airflow:root src/ /opt/airflow/src
+COPY --chown=airflow:root sql/ /opt/airflow/sql
