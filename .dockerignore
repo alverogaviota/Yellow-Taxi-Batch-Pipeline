@@ -9,6 +9,12 @@ duckdb
 logs
 notebooks
 
+# Docker Compose Files
+compose*.yaml
+compose*.yml
+docker-compose*.yaml
+docker-compose*.yml
+
 # Environment files & local secrets
 .env
 .env.*
