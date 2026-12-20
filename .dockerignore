@@ -3,10 +3,7 @@
 .github
 .gitignore
 
-# Local project dir
-data
-duckdb
-logs
+# Local Dev
 notebooks
 
 # Docker Compose Files
@@ -14,6 +11,9 @@ compose*.yaml
 compose*.yml
 docker-compose*.yaml
 docker-compose*.yml
+
+# Logs
+logs
 
 # Environment files & local secrets
 .env

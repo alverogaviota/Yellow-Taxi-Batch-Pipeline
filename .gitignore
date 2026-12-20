@@ -1,7 +1,4 @@
-# Local project dir
-data
-duckdb
-logs
+# Local Dev
 notebooks
 
 # Environment files & local secrets
@@ -9,6 +6,9 @@ notebooks
 .env.*
 !.env.example
 !.env.template
+
+# Logs
+logs
 
 # Local dependencies & build artifacts (rebuilt or mounted as needed)
 node_modules
