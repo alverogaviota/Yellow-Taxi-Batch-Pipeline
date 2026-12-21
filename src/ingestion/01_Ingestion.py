@@ -1,7 +1,4 @@
-import os, logging, requests
-
-import duckdb
-
+import os, logging, requests, duckdb
 from dotenv import load_dotenv
 load_dotenv()
 
@@ -9,8 +6,7 @@ load_dotenv()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
 logger = logging.getLogger("Data Ingestion")
 
-
-DATABASE_URL = os.getenv("AIRFLOW_CONN_POSTGRES_DEFAULT")   
+DATABASE_URL = os.environ["AIRFLOW_CONN_POSTGRES_DEFAULT"]   
 FILE_URL = "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2026-01.parquet"
 OUTPUT_PATH = "data-1.parquet"    
 
@@ -21,7 +17,7 @@ def ingestion():
 
         # HTTP Requests to batch download large parquet file
         with requests.get(FILE_URL, stream=True) as response:
-            if response == 200:
+            if response.status_code == 200:
                 with open(OUTPUT_PATH, "wb") as file:
                     for chunk in response.iter_content(chunk_size=8192):
                         file.write(chunk)
@@ -31,7 +27,7 @@ def ingestion():
         logger.info(f"Batch Download Complete.")
 
     except requests.exceptions.RequestException as e:
-        logger.info(f"Batch Download Error: {e}")   
+        logger.error(f"Batch Download Error: {e}")   
 
 if __name__ == "__main__":
     try:
